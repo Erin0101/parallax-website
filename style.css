@@ -1,0 +1,431 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;800&display=swap');
+
+:root{
+    --intro-duration: 2400ms;
+    --intro-ease: cubic-bezier(.22,.9,.35,1);
+    --base-width: 1400; /* design width used to scale scene */
+    --site-scale: clamp(0.6, calc(100vw / var(--base-width)), 1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+}
+
+::selection{
+    background-color: #0b372d08;
+}
+
+.logo{
+    width: 100px;
+}
+
+header{
+    position: absolute;
+    z-index: 9999;
+    width: 100%;
+    padding:  0.9rem 0;
+    top:  0;
+    bottom: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header nav{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header ul{
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+header ul a{
+    text-decoration: none;
+    color: #fff;
+    padding: 0 1.5rem;
+    text-transform: uppercase;
+    font-weight: 300;
+    font-size: 0.83rem;
+    
+}
+
+.search a{
+    font-size: 1.05rem;
+    padding: 0 3rem;
+}
+
+.hamburger{
+    padding-left:1.5rem ;
+}
+
+.hamburger a{
+    padding: 0;
+    width: 37px;
+    height: 37px;
+    display: flex;
+    border-radius: 50%;
+    background-color: #135203e4;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    justify-content: center;
+    align-items: center;
+}
+
+.hamburger .bar {
+    position: relative;
+    width: 52%;
+    height: 1.3px;
+    background-color: #fff;
+    border-radius: 2px;
+    
+}
+
+.hamburger .bar::before,
+.hamburger .bar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 60%;
+    transform: translateX(-50%);
+    height: 100%;
+    background-color: inherit;
+    border-radius: 2px;
+}
+
+.hamburger .bar::before {
+    top: -4.5px;
+}
+
+.hamburger .bar::after {
+    top: 4.5px;
+}
+
+main{
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    perspective: 1200px; /* enable 3D depth for children */
+    transform: scale(var(--site-scale));
+    transform-origin: 50% 0%;
+}
+.Parallax{
+    pointer-events: none;
+    transform: translate(-50%, -50%); 
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Keep layers hidden until we explicitly run the intro animation to avoid visible image loading */
+.Parallax{
+    opacity: 0;
+}
+
+/* After intro finishes, elements with `entered` stay visible and at base transform
+   Parallax JS will overwrite transform inline for mouse movement. */
+.Parallax.entered{
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+/* Intro entrance animations */
+@keyframes enterUp {
+    from {
+        transform: translate(-50%, -50%) translateY(120px);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes enterDown {
+    from {
+        transform: translate(-50%, -50%) translateY(-120px);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.enter-from-bottom{
+    animation: enterUp var(--intro-duration) var(--intro-ease) both;
+    animation-timing-function: var(--intro-ease);
+    animation-delay: 0ms;
+}
+
+.enter-from-top{
+    animation: enterDown var(--intro-duration) var(--intro-ease) both;
+    animation-timing-function: var(--intro-ease);
+    animation-delay: 0ms;
+}
+
+/* smoother ease-in feel */
+@media (prefers-reduced-motion: no-preference) {
+    :root { --intro-duration: 3200ms; }
+}
+
+.Parallax{
+    pointer-events: none;
+    transform: translate(-50%, -50%); 
+    transition: all 0.3s ease-out;
+}
+
+.bg_img{
+    position: absolute;
+    top: calc(50% - 390px);
+    left: calc(50% + 10px);
+    width: 2800px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.fog_7 {
+    position: absolute;
+    z-index: 2;
+    top: calc(50% - 100px);
+    left: calc(50% + 300px);
+    width: 1900px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_10{
+    position: absolute;
+    z-index: 3;
+    top: calc(50% + 69px);
+    left: calc(50% + 230px);
+    width: 892px;
+    transform: translate(-50%, -50%);
+}
+
+.fog_6{
+    position: absolute;
+    z-index: 4;
+    top: calc(50% + 85px);
+    left: calc(50% + 10px);
+    width: 1610px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_9{
+    position: absolute;
+    z-index: 5;
+    top: calc(50% + 113px);
+    left: calc(50% - 457px);
+    width: 470px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_8{
+    position: absolute;
+    z-index: 6;
+    top: calc(50% + 86px);
+    left: calc(50% - 202px);
+    width: 810px;
+    transform: translate(-50%, -50%);
+}
+
+.fog_5{
+    position: absolute;
+    z-index: 7;
+    top: calc(50% + 160px);
+    left: calc(50% + 20px);
+    width: 450px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_7{
+    position: absolute;
+    z-index: 8;
+    top: calc(50% + 123px);
+    left: calc(50% + 305px);
+    width: 538px;
+    transform: translate(-50%, -50%);
+}
+
+.text{
+    position: absolute;
+    z-index: 9;
+    top: calc(50% - 130px);
+    left: 50%;
+    text-align: center;
+    color: #135203d7;
+    text-transform: uppercase;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+}
+
+.text h2{
+    font-size: clamp(2.2rem, 5.5vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.88;
+}
+
+.text h1{
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 800;
+    line-height: 0.88;
+}
+
+.mountain_6{
+    position: absolute;
+    z-index: 10;
+    top: calc(50% + 60px);
+    left: calc(50% + 590px);
+    width: 408px;
+    transform: translate(-50%, -50%);
+}
+
+.fog_4{
+    position: absolute;
+    z-index: 11;
+    top: calc(50%  223px);
+    left: calc(50% - 60px);
+    width: 590px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_5{
+    position: absolute;
+    z-index: 12;
+    top: calc(50% + 250px);
+    left: calc(50% + 130px);
+    width: 625px;
+    transform: translate(-50%, -50%);
+}
+
+.fog_3{
+    position: absolute;
+    z-index: 13;
+    top: calc(50% + 110px);
+    left: calc(50% - 15px);
+    width: 1600px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_4{
+    position: absolute;
+    z-index: 14;
+    top: calc(50% + 150px);
+    left: calc(50% + 370px);
+    width: 670px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_3{
+    position: absolute;
+    z-index: 15;
+    top: calc(50% + 170px);
+    left: calc(50% + 700px);
+    width: 580px;
+    transform: translate(-50%, -50%);
+}
+
+.fog_2{
+     position: absolute;
+    z-index: 16;
+    top: calc(50% + 110px);
+    left: calc(50% - 15px);
+    width: 1500px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_2{
+    position: absolute;
+    z-index: 17;
+    top: calc(50% + 170px);
+    left: 400px;
+    width: 550px;
+    transform: translate(-50%, -50%);
+}
+
+.mountain_1{
+    position: absolute;
+    z-index: 18;
+    top: 450px;
+    left: 100px;;
+    width: 650px;
+    transform: translate(-50%, -50%);
+}
+
+.sun_rays{
+    position: absolute;
+    z-index: 19;
+    top: calc(50% - 355px);
+    right: 0;
+    width: 595px;
+    pointer-events: none;
+}
+
+.black_shadow{
+    position: absolute;
+    z-index: 20;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.fog_1{
+    position: absolute;
+    z-index: 21;
+    top: calc(100% + 355px);
+    left:50%;
+    width: 1600px;
+    transform: translate(-50%, -50%);
+}
+
+.vignette{
+    position: absolute;
+    z-index: 100;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) 65%, rgba(0,0,0,0.7));
+    pointer-events: none;
+}
+
+/* Responsive tweaks */
+@media (max-width: 1200px) {
+    header nav{ max-width: 1100px; padding: 0 1rem; }
+    .logo{ width: 90px; }
+}
+
+@media (max-width: 900px) {
+    header nav{ max-width: 900px; padding: 0 0.8rem; }
+    header ul a{ padding: 0 0.9rem; font-size: 0.75rem; }
+    .logo{ width: 80px; }
+}
+
+@media (max-width: 700px) {
+    header nav{ padding: 0 0.6rem; }
+    .logo{ width: 64px; }
+    header ul a{ display: none; }
+    .search{ display: none; }
+    .hamburger{ padding-left: 0.75rem; }
+    .text h2{ font-size: clamp(1.6rem, 6vw, 4rem); }
+    .text h1{ font-size: clamp(2rem, 8vw, 5rem); }
+}
+
+@media (max-width: 420px) {
+    :root{ --site-scale: 0.7; }
+    .logo{ width: 56px; }
+}

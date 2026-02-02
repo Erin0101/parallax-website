@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# VSCode
+.vscode/
+
+# IDE
+.idea/
+
+# Temporary
+*.tmp
+*.temp
+
+# Images/cache
+.cache/
